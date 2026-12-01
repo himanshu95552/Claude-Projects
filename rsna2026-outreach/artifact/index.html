@@ -187,14 +187,14 @@ function orgHTML(o){
       <div class="contact">${chans||'<span class="none">No public social profiles found</span>'}</div>
       ${contacts?`<div class="contact">${contacts}</div>`:''}
       <div class="contact">
-        <button class="btn" data-copy="social" type="button">Copy social DM <span class="k">${o.social.length}c</span></button>
+        <button class="btn primary" data-copy="social" type="button">Copy company DM</button>
         <button class="btn" data-copy="esub" type="button">Copy email subject</button>
         <button class="btn" data-copy="ebody" type="button">Copy email body</button>
         <button class="btn" data-prev="org" type="button">Preview</button>
         <label class="sent"><input type="checkbox" data-sent="${o.id}" ${sent.has(o.id)?'checked':''}> Company contacted</label>
       </div>
       <div class="prev" data-box="org" hidden>
-        <label for="s-${o.id}">Instagram / X / Facebook DM</label><textarea id="s-${o.id}" data-f="social">${esc(fill(o.social))}</textarea>
+        <label for="s-${o.id}">Company DM (Instagram, X, Facebook or website chat)</label><textarea id="s-${o.id}" data-f="social">${esc(fill(o.social))}</textarea>
         <label for="e-${o.id}">Email (subject on first line)</label><textarea class="tall" id="e-${o.id}" data-f="email">${esc(fill(o.esub+'\n\n'+o.ebody))}</textarea>
       </div>
       <div class="contact">${linkBtn(o.lisearch,'Find more people on LinkedIn')}${linkBtn(o.liposts,'LinkedIn posts about them at RSNA')}</div>
